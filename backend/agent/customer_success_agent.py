@@ -7,7 +7,17 @@ omnichannel customer support.
 """
 
 import logging
-from openai.agents import Agent, Runner
+import os
+from dotenv import load_dotenv
+from openai import AsyncOpenAI
+from agents import Agent, OpenAIChatCompletionsModel, Runner, set_tracing_disabled
+
+load_dotenv()
+
+client = AsyncOpenAI(
+    api_key=os.getenv("OPENAI_API_KEY"),
+    base_url="https://api.groq.com/openai/v1",
+)
 
 from agent.prompts import CUSTOMER_SUCCESS_SYSTEM_PROMPT
 from agent.tools import (
@@ -41,7 +51,7 @@ CUSTOM_SUCCESS_TOOLS = [
 
 customer_success_agent = Agent(
     name="Customer Success FTE",
-    model="gpt-4o",  # Or use environment-configured model
+    model=OpenAIChatCompletionsModel(model=os.getenv("OPENAI_MODEL"), openai_client=client),  # Or use environment-configured model
     instructions=CUSTOMER_SUCCESS_SYSTEM_PROMPT,
     tools=CUSTOM_SUCCESS_TOOLS,
     description="Autonomous AI Customer Support Employee handling omnichannel support (Email, WhatsApp, Web Form).",

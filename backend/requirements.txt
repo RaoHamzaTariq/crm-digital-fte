@@ -5,6 +5,7 @@ python-multipart==0.0.6
 
 # OpenAI Agent SDK
 openai==1.12.0
+openai-agents
 
 # PostgreSQL Async Driver with pgvector support
 asyncpg==0.29.0

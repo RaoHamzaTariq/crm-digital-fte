@@ -152,9 +152,11 @@ docker-compose up --build
 
 | Document | Description |
 |----------|-------------|
-| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Local + Kubernetes deployment guide |
+| [`docs/LOCAL_DEPLOYMENT.md`](docs/LOCAL_DEPLOYMENT.md) | **🚀 START HERE** - Complete local setup from scratch |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Production Kubernetes deployment guide |
 | [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md) | Complete API documentation |
 | [`docs/RUNBOOK.md`](docs/RUNBOOK.md) | Incident response procedures |
+| [`docs/INTEGRATION_GUIDE.md`](docs/INTEGRATION_GUIDE.md) | Gmail & Twilio WhatsApp setup |
 
 ---
 

@@ -4,13 +4,28 @@ Complete deployment instructions for local testing and production Kubernetes dep
 
 ---
 
+## 🚀 Quick Start: Local Deployment
+
+**First time setting up?** Start here:
+
+👉 **[`LOCAL_DEPLOYMENT.md`](LOCAL_DEPLOYMENT.md)** - Complete step-by-step guide from scratch (30 minutes)
+
+This guide covers:
+- Installing Docker
+- Cloning the repository
+- Configuring environment variables
+- Starting all services
+- Testing the web form
+- Setting up Gmail/Twilio (optional)
+
+---
+
 ## Table of Contents
 
-1. [Project Structure](#project-structure)
-2. [Quick Start (Local Testing)](#quick-start-local-testing)
-3. [Kubernetes Deployment](#kubernetes-deployment)
-4. [Environment Configuration](#environment-configuration)
-5. [Troubleshooting](#troubleshooting)
+1. [Local Deployment](LOCAL_DEPLOYMENT.md) - **Start Here!**
+2. [Production Kubernetes Deployment](#kubernetes-deployment)
+3. [Environment Configuration](#environment-configuration)
+4. [Troubleshooting](#troubleshooting)
 
 ---
 
