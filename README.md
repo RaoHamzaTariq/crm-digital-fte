@@ -37,18 +37,17 @@ crm-digital-fte/
 │   └── kafka_client.py         # Kafka producer/consumer
 │
 ├── frontend/                   # Next.js Frontend
-│   └── web-form/               # Next.js application
-│       ├── src/
-│       │   ├── app/
-│       │   │   ├── layout.tsx
-│       │   │   ├── page.tsx
-│       │   │   └── globals.css
-│       │   └── components/
-│       │       └── SupportForm.tsx
-│       ├── .env.example        # Frontend env template
-│       ├── Dockerfile          # Frontend Docker image
-│       ├── package.json
-│       └── tailwind.config.ts
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── layout.tsx
+│   │   │   ├── page.tsx
+│   │   │   └── globals.css
+│   │   └── components/
+│   │       └── SupportForm.tsx
+│   ├── .env.example        # Frontend env template
+│   ├── Dockerfile          # Frontend Docker image
+│   ├── package.json
+│   └── tailwind.config.ts
 │
 ├── k8s/                        # Kubernetes manifests
 │   ├── 01-namespace.yaml
