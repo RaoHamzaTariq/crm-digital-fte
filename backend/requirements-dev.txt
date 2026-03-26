@@ -1,0 +1,46 @@
+# =============================================================================
+# Development & Testing Dependencies
+# Install with: pip install -r requirements-dev.txt
+# =============================================================================
+
+# Base requirements (includes all production deps)
+-r requirements.txt
+
+# =============================================================================
+# Testing Framework
+# =============================================================================
+
+# Pytest - Test framework
+pytest==7.4.3
+pytest-asyncio==0.23.3
+pytest-cov==4.1.0
+pytest-xdist==3.5.0  # Parallel test execution
+
+# HTTP testing
+httpx==0.26.0  # Async HTTP client for E2E tests
+
+# =============================================================================
+# Load Testing
+# =============================================================================
+
+# Locust - Load testing framework
+locust==2.20.0
+
+# =============================================================================
+# Code Quality
+# =============================================================================
+
+# Linting
+ruff==0.1.14
+flake8==7.0.0
+mypy==1.8.0  # Type checking
+
+# =============================================================================
+# Development Tools
+# =============================================================================
+
+# Debugging
+debugpy==1.8.0
+
+# Environment management
+python-dotenv==1.0.0

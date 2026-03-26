@@ -1,0 +1,12 @@
+---
+# =============================================================================
+# Namespace - Customer Success Digital FTE
+# Isolates all resources in a dedicated namespace
+# =============================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: customer-success-fte
+  labels:
+    app: customer-success-fte
+    environment: production

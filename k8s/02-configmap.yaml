@@ -1,0 +1,120 @@
+# =============================================================================
+# Kubernetes ConfigMap - Backend Configuration
+# Non-sensitive configuration for backend services only
+# =============================================================================
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: crm-backend-config
+  namespace: customer-success-fte
+data:
+  # Database Configuration
+  POSTGRES_USER: "postgres"
+  POSTGRES_DB: "crm_digital_fte"
+  POSTGRES_HOST: "crm-postgres"
+  POSTGRES_PORT: "5432"
+  
+  # Connection Pool
+  DB_POOL_MIN_SIZE: "5"
+  DB_POOL_MAX_SIZE: "20"
+  
+  # Kafka
+  KAFKA_BOOTSTRAP_SERVERS: "crm-kafka:9092"
+  KAFKA_TOPIC_TICKETS_INCOMING: "tickets_incoming"
+  KAFKA_TOPIC_ESCALATIONS: "escalations"
+  KAFKA_TOPIC_METRICS: "metrics"
+  KAFKA_TOPIC_DLQ: "dlq"
+  
+  # OpenAI
+  OPENAI_MODEL: "gpt-4o"
+  OPENAI_MAX_TOKENS: "2048"
+  OPENAI_TEMPERATURE: "0.7"
+  
+  # Application
+  LOG_LEVEL: "INFO"
+  ENVIRONMENT: "production"
+  DEBUG: "false"
+  
+  # Worker
+  WORKER_MAX_RETRIES: "3"
+  WORKER_RETRY_DELAY_SECONDS: "5"
+  
+  # Feature Flags
+  GMAIL_ENABLED: "true"
+  TWILIO_ENABLED: "true"
+  
+  # Rate Limiting
+  RATE_LIMIT_PER_MINUTE: "100"
+  RATE_LIMIT_BURST: "20"
+
+---
+# =============================================================================
+# Kubernetes ConfigMap - Frontend Configuration
+# Public configuration for Next.js web frontend
+# =============================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: crm-frontend-config
+  namespace: customer-success-fte
+data:
+  # API Configuration
+  NEXT_PUBLIC_API_URL: "http://crm-api:8000"
+  
+  # Application
+  NEXT_PUBLIC_APP_NAME: "Customer Support"
+  NEXT_PUBLIC_COMPANY_NAME: "Your Company"
+  NEXT_PUBLIC_SUPPORT_EMAIL: "support@company.com"
+  NEXT_PUBLIC_SUPPORT_PHONE: "+1-800-123-4567"
+  
+  # Feature Flags
+  NEXT_PUBLIC_FEATURE_PRIORITY_SCANNER: "true"
+  NEXT_PUBLIC_FEATURE_LIVE_CHAT: "false"
+  NEXT_PUBLIC_FEATURE_FILE_UPLOAD: "false"
+  
+  # UI
+  NEXT_PUBLIC_THEME: "dark"
+  NEXT_PUBLIC_PRIMARY_COLOR: "#06b6d4"
+  NEXT_PUBLIC_MAX_MESSAGE_LENGTH: "5000"
+  
+  # Form
+  NEXT_PUBLIC_DEFAULT_CATEGORY: "technical"
+  NEXT_PUBLIC_REQUIRE_PHONE: "false"
+  NEXT_PUBLIC_REQUIRE_COMPANY: "false"
+  
+  # Response Times
+  NEXT_PUBLIC_RESPONSE_TIME_LOW: "1 hour"
+  NEXT_PUBLIC_RESPONSE_TIME_NORMAL: "24 hours"
+  NEXT_PUBLIC_RESPONSE_TIME_HIGH: "4 hours"
+  NEXT_PUBLIC_RESPONSE_TIME_URGENT: "1 hour"
+
+---
+# =============================================================================
+# Kubernetes Secrets - Backend Only (Sensitive Data)
+# =============================================================================
+apiVersion: v1
+kind: Secret
+metadata:
+  name: crm-backend-secrets
+  namespace: customer-success-fte
+type: Opaque
+stringData:
+  # Database
+  POSTGRES_PASSWORD: "your-secure-postgres-password-here"
+  
+  # OpenAI (REQUIRED)
+  OPENAI_API_KEY: "sk-your-openai-api-key-here"
+  
+  # Twilio
+  TWILIO_ACCOUNT_SID: "AC-your-account-sid"
+  TWILIO_AUTH_TOKEN: "your-auth-token"
+  TWILIO_WEBHOOK_AUTH_TOKEN: "your-webhook-token"
+  
+  # Gmail
+  GMAIL_CLIENT_ID: "your-gmail-client-id"
+  GMAIL_CLIENT_SECRET: "your-gmail-client-secret"
+  GMAIL_REFRESH_TOKEN: "your-gmail-refresh-token"
+  
+  # Security
+  API_SECRET_KEY: "your-api-secret-key-here"

@@ -1,0 +1,116 @@
+---
+# =============================================================================
+# Deployment - AI Message Processor Worker
+# Consumes from Kafka, runs AI agent, dispatches responses
+# =============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crm-worker
+  namespace: customer-success-fte
+  labels:
+    app: crm-worker
+    tier: backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: crm-worker
+  template:
+    metadata:
+      labels:
+        app: crm-worker
+        tier: backend
+    spec:
+      # Security: Run as non-root user
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      
+      # INNOVATION: Pod Anti-Affinity for High Availability
+      # Spreads worker pods across different nodes to survive node failures
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            # Prefer to schedule on different nodes
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app
+                      operator: In
+                      values:
+                        - crm-worker
+                topologyKey: kubernetes.io/hostname
+            # Prefer to schedule on different availability zones (if available)
+            - weight: 50
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app
+                      operator: In
+                      values:
+                        - crm-worker
+                topologyKey: topology.kubernetes.io/zone
+      
+      containers:
+        - name: worker
+          image: crm-worker:latest
+          imagePullPolicy: IfNotPresent
+          
+          # Security: Prevent privilege escalation
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          
+          # Command to run the worker
+          command: ["python", "-m", "workers.message_processor"]
+          
+          # Environment variables from ConfigMap and Secret
+          envFrom:
+            - configMapRef:
+                name: crm-config
+            - secretRef:
+                name: crm-secrets
+          
+          # Resource limits and requests
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2000m"
+              memory: "2Gi"
+          
+          # Liveness Probe: Check if worker is processing
+          livenessProbe:
+            exec:
+              # Check if the Python process is running
+              command:
+                - pgrep
+                - -f
+                - message_processor
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+          
+          # Volume mounts for writable temp directory
+          volumeMounts:
+            - name: tmp-volume
+              mountPath: /tmp
+      
+      # Volumes for ephemeral storage
+      volumes:
+        - name: tmp-volume
+          emptyDir: {}
+      
+      # DNS configuration
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 60

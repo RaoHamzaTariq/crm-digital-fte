@@ -1,0 +1,29 @@
+# FastAPI & ASGI Server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# OpenAI Agent SDK
+openai==1.12.0
+
+# PostgreSQL Async Driver with pgvector support
+asyncpg==0.29.0
+
+# Apache Kafka Async Client
+aiokafka==0.9.0
+
+# Data Validation & Settings
+pydantic==2.6.0
+pydantic-settings==2.1.0
+
+# Google APIs (Gmail Pub/Sub Webhook)
+google-api-python-client==2.118.0
+google-auth==2.27.0
+google-auth-httplib2==0.2.0
+
+# Twilio (WhatsApp Business API)
+twilio==8.11.0
+
+# Utilities
+python-dotenv==1.0.0
+httpx==0.26.0  # Async HTTP client for external APIs

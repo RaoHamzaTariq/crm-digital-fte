@@ -1,0 +1,127 @@
+---
+# =============================================================================
+# Ingress - NGINX Ingress Controller
+# Routes external traffic to API and Web services
+# =============================================================================
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: crm-ingress
+  namespace: customer-success-fte
+  labels:
+    app: crm-ingress
+  annotations:
+    # NGINX Ingress Controller
+    kubernetes.io/ingress.class: nginx
+    
+    # TLS/SSL Configuration
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    
+    # Proxy settings for API
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "60"
+    
+    # Rate limiting (prevent abuse)
+    nginx.ingress.kubernetes.io/limit-rps: "100"
+    nginx.ingress.kubernetes.io/limit-connections: "10"
+    
+    # CORS configuration for API
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "*"
+    nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+    nginx.ingress.kubernetes.io/cors-allow-headers: "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization"
+    
+    # Webhook-specific: Allow Twilio and Gmail
+    nginx.ingress.kubernetes.io/whitelist-source-range: "0.0.0.0/0"
+spec:
+  # TLS Configuration
+  tls:
+    - hosts:
+        - crm.example.com
+        - api.example.com
+      secretName: crm-tls-secret
+  
+  # Routing rules
+  rules:
+    # API routes
+    - host: api.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: crm-api
+                port:
+                  number: 8000
+    
+    # Web routes (default)
+    - host: crm.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: crm-web
+                port:
+                  number: 3000
+    
+    # Webhook routes (also route to API)
+    - host: crm.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: crm-api
+                port:
+                  number: 8000
+          - path: /webhooks
+            pathType: Prefix
+            backend:
+              service:
+                name: crm-api
+                port:
+                  number: 8000
+          - path: /support
+            pathType: Prefix
+            backend:
+              service:
+                name: crm-api
+                port:
+                  number: 8000
+
+---
+# =============================================================================
+# Alternative: Simple Ingress (for local testing without TLS)
+# Use this for minikube/kind local testing
+# =============================================================================
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: crm-ingress-local
+#   namespace: customer-success-fte
+#   annotations:
+#     kubernetes.io/ingress.class: nginx
+# spec:
+#   rules:
+#     - http:
+#         paths:
+#           - path: /api
+#             pathType: Prefix
+#             backend:
+#               service:
+#                 name: crm-api
+#                 port:
+#                   number: 8000
+#           - path: /
+#             pathType: Prefix
+#             backend:
+#               service:
+#                 name: crm-web
+#                 port:
+#                   number: 3000
